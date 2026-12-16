@@ -45,23 +45,23 @@ The EVerest dataset spans all artifacts needed for end-to-end security verificat
 
 <ul class="tool-landscape">
   <li>
-    <svg class="ti" width="20" height="20" style="--ti: #2a9d8f" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h2M3 12h2M3 18h2M9 6h12M9 12h12M9 18h12"/></svg>
+    <svg class="ti" width="20" height="20" style="--ti: #7dbfcf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h2M3 12h2M3 18h2M9 6h12M9 12h12M9 18h12"/></svg>
     <strong>Security Requirements</strong> — 84 requirements, elicited from the EVerest community via questionnaire and refined to the architectural level in developer interviews. They are annotated with security objectives (confidentiality, integrity, availability, and authentication) and 1,445 fine-grained security elements — components, entities, data, states, nodes, connections, data flows, activities, and control flows — including acceptance windows, references, and coreferences.
   </li>
   <li>
-    <svg class="ti" width="20" height="20" style="--ti: #23a1e0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="7" height="5" rx="1"/><rect x="15" y="15" width="7" height="5" rx="1"/><path d="M9 6.5h4a2 2 0 0 1 2 2v9"/></svg>
+    <svg class="ti" width="20" height="20" style="--ti: #8aa8c9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="7" height="5" rx="1"/><rect x="15" y="15" width="7" height="5" rx="1"/><path d="M9 6.5h4a2 2 0 0 1 2 2v9"/></svg>
     <strong>Software Architecture Model</strong> — a Palladio component model of the EVerest core with 29 components, 34 interfaces, and 144 service effect specifications, plus an assembly model, a deployment scenario, and a usage model covering 14 scenarios. Requirement-to-architecture trace links connect the annotated security elements to model element IDs.
   </li>
   <li>
-    <svg class="ti" width="20" height="20" style="--ti: #007acc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg>
+    <svg class="ti" width="20" height="20" style="--ti: #9b97c7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg>
     <strong>Source Code</strong> — the EVerest source code snapshot the model was derived from (commit <code>177a8e6</code>, 3rd June 2024): roughly 50 kloc across more than 500 files in C++, C, JavaScript, Python, and Rust.
   </li>
   <li>
-    <svg class="ti" width="20" height="20" style="--ti: #e9a13b" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/></svg>
+    <svg class="ti" width="20" height="20" style="--ti: #cfa86a" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/></svg>
     <strong>Natural Language Documentation</strong> — the user-facing EVerest project documentation, including the architecture excerpts used to broaden the dataset's applicability, together with the labeling guidelines, element definitions, and examples.
   </li>
   <li>
-    <svg class="ti" width="20" height="20" style="--ti: #c1121f" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg>
+    <svg class="ti" width="20" height="20" style="--ti: #c97b7b" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg>
     <strong>A Real Security Weakness</strong> — during dataset creation, a concrete security weakness was identified in EVerest using <a href="https://doi.org/10.1145/3832783.3834604">xDECAF</a>. Requirement 5 stipulates that "[…] tokens used for authentication should not be stored in plain text in log files or persistent storage […]", which the source code of the dataset snapshot violates (line 13 of <code>auth_token_providerImpl.cpp</code> in the <code>PN532TokenProvider</code> module). The weakness (CWE-1295) was disclosed to PIONIX GmbH and remedied shortly thereafter, confirming the dataset's real-world relevance.
   </li>
 </ul>

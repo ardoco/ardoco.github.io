@@ -31,6 +31,9 @@ const venue: DataEntryMap['venues'][string] | undefined = abbr ? await getEntry(
    * mixed toward white until it is legible.
    */
   .venue {
+    /* The brand hue, pulled toward the neutral grey so the badges stay distinct
+       without out-shouting the page. */
+    --tone: color-mix(in srgb, var(--brand) 45%, var(--text-faint));
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -43,13 +46,13 @@ const venue: DataEntryMap['venues'][string] | undefined = abbr ? await getEntry(
     line-height: 1.2;
     text-align: center;
     text-decoration: none;
-    border: 1px solid color-mix(in srgb, var(--brand) 55%, transparent);
+    border: 1px solid color-mix(in srgb, var(--tone) 55%, transparent);
     border-radius: var(--radius-s);
-    background: color-mix(in srgb, var(--brand) 10%, transparent);
-    color: color-mix(in srgb, var(--brand) 45%, white);
+    background: color-mix(in srgb, var(--tone) 10%, transparent);
+    color: color-mix(in srgb, var(--tone) 45%, white);
     transition: background var(--dur) var(--ease);
   }
   .venue:hover {
-    background: color-mix(in srgb, var(--brand) 20%, transparent);
+    background: color-mix(in srgb, var(--tone) 20%, transparent);
   }
 </style>
