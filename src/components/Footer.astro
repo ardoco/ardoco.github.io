@@ -34,8 +34,9 @@ const year = new Date().getFullYear();
 <style>
   footer {
     border-top: 1px solid var(--border);
-    margin-top: clamp(3rem, 8vw, 6rem);
-    padding-block: 2rem;
+    /* No margin of its own: every page ends on --page-bottom, so the space
+       above the footer is the same everywhere. */
+    padding-block: var(--space-6);
     font-size: var(--fs-small);
     color: var(--text-muted);
   }
@@ -43,7 +44,7 @@ const year = new Date().getFullYear();
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
-    gap: 0.5rem 2rem;
+    gap: var(--space-3) var(--space-6);
   }
   p {
     margin: 0;
@@ -58,8 +59,7 @@ const year = new Date().getFullYear();
   }
   .links {
     display: flex;
-    gap: 1rem;
-    font-family: var(--font-mono);
-    font-size: var(--fs-mono);
+    gap: var(--space-5);
+    font-size: var(--fs-small);
   }
 </style>

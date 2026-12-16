@@ -23,9 +23,7 @@ const { Content } = await render(entry);
 
 <Base title={d.title} description={d.description}>
   <article class="wrap page">
-    <p class="kicker" data-sigil="##">
-      {d.kicker}
-    </p>
+    <p class="kicker">{d.kicker}</p>
     <h1>{d.heading}</h1>
     <div class="lede">
       <Content />
@@ -46,11 +44,7 @@ const { Content } = await render(entry);
 
 <style>
   .page {
-    padding-block: clamp(2rem, 6vw, 3.5rem);
-  }
-  .lede {
-    max-width: var(--measure);
-    color: var(--text-muted);
+    padding-block: var(--page-top) var(--page-bottom);
   }
   figure {
     /* Capped at the poster's own 1010px width — scaling a raster past its pixel

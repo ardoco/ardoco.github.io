@@ -22,11 +22,9 @@ const related = await relatedPublications(entry);
 ---
 
 <Base title={d.title} description={d.description} section="approaches">
-  <article class="wrap approach">
+  <article class="wrap wrap-measure approach">
     <header>
-      <p class="kicker" data-sigil="##">
-        approach
-      </p>
+      <p class="kicker">approach</p>
       <h1>{d.title}</h1>
       <p class="lede">{d.description}</p>
       {d.artifacts.length > 0 && <Artifacts pairs={d.artifacts} />}
@@ -86,29 +84,26 @@ const related = await relatedPublications(entry);
 
 <style>
   .approach {
-    /* Narrower than the default .wrap width so every block on the page —
-       title, figure, abstract, screencast, links, cite — shares one measure. */
-    max-width: calc(var(--measure) + 2 * var(--gutter));
-    padding-block: clamp(2rem, 6vw, 3.5rem);
+    /* .wrap-measure: every block on the page — title, figure, abstract,
+       screencast, links, cite — shares the reading column. */
+    padding-block: var(--page-top) var(--page-bottom);
   }
   header {
-    margin-bottom: 1.75rem;
+    margin-bottom: var(--space-6);
   }
   .lede {
-    max-width: var(--measure);
-    color: var(--text-muted);
     margin: 0;
   }
   header :global(.artifacts) {
-    margin-top: 0.9rem;
+    margin-top: var(--space-4);
   }
 
   .gallery {
-    margin-top: 2.25rem;
+    margin-top: var(--block-gap);
   }
 
   .block {
-    margin-top: 2.5rem;
+    margin-top: var(--block-gap);
   }
   .chips,
   .pubs {
@@ -135,7 +130,7 @@ const related = await relatedPublications(entry);
     font-weight: 500;
   }
   .pubs a:hover {
-    color: var(--sec-strong);
+    color: var(--accent-strong);
   }
   .pubs p {
     margin: 0.15rem 0 0;

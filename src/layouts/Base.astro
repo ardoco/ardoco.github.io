@@ -1,8 +1,4 @@
 ---
-import '@fontsource/space-grotesk/400.css';
-import '@fontsource/space-grotesk/500.css';
-import '@fontsource/space-grotesk/600.css';
-import '@fontsource/space-grotesk/700.css';
 import '@fontsource/jetbrains-mono/400.css';
 import '@fontsource/jetbrains-mono/500.css';
 import '../styles/tokens.css';
@@ -26,9 +22,13 @@ const { title, description, section } = Astro.props;
 <html lang="en">
   <head>
     <BaseHead title={title} description={description} />
+    <!-- Set before first paint, so `.reveal` never flashes in its no-JS form. -->
+    <script is:inline>
+      document.documentElement.classList.add('js');
+    </script>
     <slot name="head" />
   </head>
-  <body data-section={section}>
+  <body>
     <a class="skip-link" href="#main">
       Skip to content
     </a>
@@ -39,11 +39,8 @@ const { title, description, section } = Astro.props;
     <Footer />
 
     <script>
-      // Mark that JS is available, so `.reveal` may start hidden. Without this
-      // the class is a no-op (html:not(.js) .reveal in base.css) and nothing
-      // can get stuck invisible.
-      document.documentElement.classList.add('js');
-
+      // `.reveal` starts hidden only under html.js (set inline in <head>), so
+      // the page is fully readable with JS off.
       const items = document.querySelectorAll<HTMLElement>('.reveal');
       const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 

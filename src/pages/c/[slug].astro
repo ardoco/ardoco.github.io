@@ -69,7 +69,7 @@ const linkRows = sections
     </Fragment>
   )}
 
-  <article class="wrap paper">
+  <article class="wrap wrap-measure paper">
     <header>
       {/* One line doing both jobs: where you are, and what this is. A separate
           breadcrumb above a venue kicker said the same thing twice in a row, and
@@ -78,7 +78,7 @@ const linkRows = sections
 
           Both sides of the separator need an explicit space: Astro strips the
           newline between an element and the next. */}
-      <p class="kicker" data-sigil="none">
+      <p class="kicker">
         <a href="/publications/">publications</a>
         {' / '}
         {d.pubShortName ?? d.navLabel ?? 'publication'}
@@ -175,7 +175,7 @@ const linkRows = sections
         <div class="link-grid">
           {linkRows.map((row) => (
             <div>
-              <h3 class="mono">{row.title}</h3>
+              <h3>{row.title}</h3>
               <ul>
                 {row.items.map(([key, url]) => (
                   <li>
@@ -210,26 +210,25 @@ const linkRows = sections
 </Base>
 
 <style>
+  /* .wrap-measure: every block on the page — title, figure, abstract,
+     screencast, links, cite — shares the reading column. */
   .paper {
-    /* Narrower than the default .wrap width so every block on the page —
-       title, figure, abstract, screencast, links, cite — shares one measure. */
-    max-width: calc(var(--measure) + 2 * var(--gutter));
-    padding-block: clamp(2rem, 6vw, 3.5rem);
+    padding-block: var(--page-top) var(--page-bottom);
   }
 
   .kicker a {
     color: inherit;
   }
   .kicker a:hover {
-    color: var(--sec-strong);
+    color: var(--accent-strong);
   }
 
   header {
-    margin-bottom: 1.75rem;
+    margin-bottom: var(--block-gap);
   }
   h1 {
     font-size: clamp(1.6rem, 1.1rem + 2.2vw, 2.5rem);
-    margin-bottom: 0.75rem;
+    margin-bottom: var(--space-4);
   }
 
   .byline {
@@ -241,17 +240,17 @@ const linkRows = sections
     display: inline-block;
     margin-left: 0.3em;
     padding: 0.05em 0.35em;
-    font-family: var(--font-mono);
     font-size: 0.6875rem;
     font-weight: 600;
     text-decoration: none;
-    border: 1px solid var(--green-line);
+    border: 1px solid var(--border-strong);
     border-radius: var(--radius-s);
-    color: var(--green);
+    color: var(--text-muted);
     vertical-align: 0.1em;
   }
   .orcid:hover {
-    background: var(--green-dim);
+    border-color: var(--accent-line);
+    color: var(--text);
   }
 
   .venue-line {
@@ -272,9 +271,9 @@ const linkRows = sections
   .related {
     margin: 0 0 1.75rem;
     padding: 0.9rem 1.1rem;
-    border: 1px solid var(--sec-line);
+    border: 1px solid var(--border);
     border-radius: var(--radius-m);
-    background: var(--sec-dim);
+    background: var(--bg-1);
   }
   .related p {
     margin: 0 0 0.6rem;
@@ -299,9 +298,11 @@ const linkRows = sections
   }
   .link-grid h3 {
     margin: 0 0 0.5rem;
-    font-size: var(--fs-mono);
+    font-size: var(--fs-xs);
+    font-weight: 600;
+    letter-spacing: 0.08em;
     color: var(--text-faint);
-    text-transform: lowercase;
+    text-transform: uppercase;
   }
   .link-grid ul {
     list-style: none;
@@ -316,7 +317,7 @@ const linkRows = sections
 
   .links,
   .cite {
-    margin-top: 2.5rem;
+    margin-top: var(--block-gap);
   }
 
   /* Copy sits in the corner of the block it copies rather than above it. */

@@ -14,9 +14,7 @@ export const SITE = {
 } as const;
 
 /**
- * Drives the accent-colour cascade in tokens.css: whichever value lands on
- * <body data-section> re-points the neutral --sec-* aliases at one accent
- * family, so a single component set recolours itself per area of the site.
+ * The top-level areas of the site; the nav marks the current one.
  *
  * A list rather than a bare union so the nav rows in
  * src/content/pages/site/nav.md are validated against it.

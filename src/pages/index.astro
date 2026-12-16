@@ -16,10 +16,11 @@ const highlights = await Promise.all(
   })),
 );
 
-/* The words: the heading and the line under it in src/content/pages/site/site.md,
-   everything else in home.md, whose body is the introduction, and the three
+/* The words: the heading, the line under it and the one-sentence pitch (the
+   site's meta description) in src/content/pages/site/site.md, everything else
+   in home.md, whose body is the introduction, and the three
    rich blocks beside it in home/. */
-const { title, tagline } = await siteText();
+const { title, tagline, description } = await siteText();
 const home = await getPage('home');
 const { label } = home;
 const { Content: Affiliation } = await getPage('home/affiliation');
@@ -27,61 +28,57 @@ const { Content: Poster } = await getPage('home/poster');
 const { Content: Links } = await getPage('home/links');
 ---
 
-<Base>
-  <section class="hero wrap">
+<Base section="home">
+  {/* Order: who we are and where to go (hero), what we build (the map),
+      what came out of it (publications), the longer story (about), and how to
+      join in (get involved). Every section, the approach map included, shares one
+      centred column (.wrap-wide), so text, map and the hairlines between
+      sections have the same edges down the page. */}
+  <section class="hero wrap wrap-wide">
     <img class="logo" src="/assets/img/logo.png" alt="" width="480" height="600" />
     <h1>{title}</h1>
     <p class="tagline">{tagline}</p>
-    <p class="actions">
-      <a class="chip primary" href="/approaches/">
+    <p class="pitch">{description}</p>
+    <nav class="actions" aria-label="Main paths">
+      <a class="btn btn-primary" href="/approaches/">
         {label('approaches')}
       </a>
-      <a class="chip" href="/publications/">
+      <a class="btn" href="/publications/">
         {label('publications')}
       </a>
-      <a class="chip" href={SITE.repo} rel="noopener">
+      <a class="btn" href="/people/">
+        {label('people')}
+      </a>
+      <a class="btn" href={SITE.repo} rel="noopener">
         {label('github')}
       </a>
-    </p>
+    </nav>
   </section>
 
-  <section class="wrap intro">
-    <!-- NEVER CHANGE THIS LINE B. It is used as delimiter for the page at mcse.kastel.kit.edu -->
-
-    <home.Content />
-
-    <!-- NEVER CHANGE THIS LINE E. It is used as delimiter for the page at mcse.kastel.kit.edu -->
-
-    <div class="affiliation">
-      <Affiliation />
-    </div>
-  </section>
-
-  <section class="wrap section" data-section="approaches" id="approaches">
-    <p class="kicker" data-sigil="##">
-      approaches
-    </p>
-    <h2>What we build</h2>
+  <section class="wrap wrap-wide section" id="approaches" aria-labelledby="approaches-heading">
+    <h2 id="approaches-heading">What we build</h2>
+    <p class="sub">{home.text('intros', 'approaches')}</p>
     {/* The same map as at the top of /approaches/: what connects to what is
         the quickest way in. It leaves out the tools and the datasets, so the
-        link below names them. */}
-    <ApproachMap />
+        row below links them by name. */}
+    <div>
+      <ApproachMap />
+    </div>
     <p class="more">
       <a href="/approaches/">
         {label('allApproaches')} <span aria-hidden="true">&rarr;</span>
       </a>
+      <a href="/approaches/#tools">{label('tools')}</a>
+      <a href="/approaches/#datasets">{label('datasets')}</a>
     </p>
   </section>
 
-  <section class="wrap section" data-section="papers" id="publications">
-    <p class="kicker" data-sigil="##">
-      publications
-    </p>
-    <h2>Relevant and recent publications</h2>
+  <section class="wrap wrap-wide section" id="publications" aria-labelledby="publications-heading">
+    <h2 id="publications-heading">Selected publications</h2>
     <p class="sub">{home.text('intros', 'publications')}</p>
     <ul class="pub-list">
       {highlights.map(({ c, authors }) => (
-        <li class="reveal">
+        <li>
           <a href={conferencePath(c.id)}>
             {c.data.pubEmoji && <span class="emoji">{c.data.pubEmoji}</span>}
             {c.data.pubPrefixText}
@@ -114,13 +111,28 @@ const { Content: Links } = await getPage('home/links');
         <Poster />
       </li>
     </ul>
+    <p class="more">
+      <a href="/publications/">
+        {label('allPublications')} <span aria-hidden="true">&rarr;</span>
+      </a>
+    </p>
   </section>
 
-  <section class="wrap section" id="links">
-    <p class="kicker" data-sigil="##">
-      links
-    </p>
-    <h2>Important links</h2>
+  <section class="wrap wrap-wide section intro" id="about" aria-labelledby="about-heading">
+    <h2 id="about-heading">{label('about')}</h2>
+    <!-- NEVER CHANGE THIS LINE B. It is used as delimiter for the page at mcse.kastel.kit.edu -->
+
+    <home.Content />
+
+    <!-- NEVER CHANGE THIS LINE E. It is used as delimiter for the page at mcse.kastel.kit.edu -->
+
+    <div class="affiliation">
+      <Affiliation />
+    </div>
+  </section>
+
+  <section class="wrap wrap-wide section" id="links" aria-labelledby="links-heading">
+    <h2 id="links-heading">{label('involved')}</h2>
     {/* Two lists that read as one: the rows from home/links.md, then the
         contact row, which has to be the template's (see Email.astro). */}
     <div class="links">
@@ -135,74 +147,113 @@ const { Content: Links } = await getPage('home/links');
 </Base>
 
 <style>
+  /* ---- hero ---- */
   .hero {
     display: flex;
     flex-direction: column;
     align-items: center;
     text-align: center;
-    padding-block: clamp(2.5rem, 8vw, 5rem) clamp(1.5rem, 4vw, 2.5rem);
+    padding-block: clamp(3rem, 9vw, 5.5rem) var(--section-gap);
   }
   .logo {
     width: auto;
-    height: clamp(5rem, 12vw, 7.5rem);
-    margin-bottom: 1.25rem;
+    height: clamp(5rem, 10vw, 6.5rem);
+    margin-bottom: var(--space-5);
   }
   .hero h1 {
-    font-size: var(--fs-h1);
-    letter-spacing: -0.03em;
-    margin: 0 0 0.35rem;
+    margin: 0 0 var(--space-2);
+    font-size: clamp(2.25rem, 1.75rem + 2vw, 3rem);
   }
   .tagline {
-    max-width: 34ch;
-    margin: 0 0 1.5rem;
+    margin: 0 0 var(--space-5);
+    color: var(--text-faint);
+    font-size: var(--fs-small);
+    text-wrap: balance;
+  }
+  .pitch {
+    max-width: 37rem;
+    margin: 0 0 var(--space-6);
     color: var(--text-muted);
-    font-size: clamp(1rem, 0.9rem + 0.5vw, 1.2rem);
+    font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.1875rem);
+    line-height: 1.55;
+    text-wrap: pretty;
   }
   .actions {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: 0.6rem;
-    margin: 0;
+    gap: var(--space-3);
   }
-  .chip.primary {
-    border-color: var(--sec-line);
-    background: var(--sec-dim);
-    color: var(--sec-strong);
+  /* Phones: a tidy 2 x 2 block of equal buttons rather than a ragged 3 + 1. */
+  @media (max-width: 32rem) {
+    .actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      width: 100%;
+    }
+    .actions .btn {
+      padding-inline: var(--space-2);
+      white-space: nowrap;
+    }
   }
 
-  .intro {
-    max-width: calc(var(--measure) + 2 * var(--gutter));
+  /* ---- sections ---- */
+  /* Equal space above and below the hairline between sections. The hairline
+     is a pseudo-element rather than a border so it spans the text column,
+     not the gutters around it. */
+  .section {
+    padding-bottom: var(--section-gap);
   }
+  .section::before {
+    content: '';
+    display: block;
+    height: 1px;
+    margin-bottom: var(--section-gap);
+    background: var(--border);
+  }
+  .section:last-child {
+    padding-bottom: var(--page-bottom);
+  }
+  .section h2 {
+    margin-bottom: var(--space-2);
+  }
+  .sub {
+    margin-bottom: var(--space-5);
+    color: var(--text-muted);
+    font-size: var(--fs-small);
+  }
+
+  .more {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-5);
+    margin: var(--space-5) 0 0;
+    font-size: var(--fs-small);
+    font-weight: 500;
+  }
+  .more a {
+    text-decoration: none;
+  }
+  .more a:hover {
+    text-decoration: underline;
+  }
+
   /* :global because the paragraphs are Markdown bodies (home.md and
      home/affiliation.md), which the scoping attribute never reaches. */
   .intro :global(p) {
     color: var(--text-muted);
   }
   .affiliation {
-    padding-top: 0.5rem;
+    margin-top: var(--space-5);
+    padding-top: var(--space-5);
     border-top: 1px solid var(--border);
     font-size: var(--fs-small);
   }
-
-  .more {
-    margin: 1rem 0 0;
-    font-family: var(--font-mono);
-    font-size: var(--fs-mono);
-  }
-  .more a {
-    color: var(--sec);
-    text-decoration: none;
-  }
-  .more a:hover span {
-    margin-left: 0.2em;
+  .affiliation :global(p) {
+    margin: 0;
   }
 
-  .sub {
-    color: var(--text-faint);
-    font-size: var(--fs-small);
-    margin-bottom: 1rem;
-  }
+  /* ---- lists ---- */
   /* .links is a wrapper around two lists, the Markdown one from
      home/links.md and the contact row; with no margin between them they read
      as the one list they replace. */
@@ -213,8 +264,21 @@ const { Content: Links } = await getPage('home/links');
   }
   .pub-list li,
   .links :global(li) {
-    margin-bottom: 0.65rem;
     color: var(--text-muted);
+  }
+  .pub-list li::marker,
+  .links :global(li)::marker {
+    color: var(--text-faint);
+  }
+  .pub-list li {
+    margin-bottom: var(--space-4);
+    line-height: 1.5;
+  }
+  .links :global(li) {
+    margin-bottom: var(--space-2);
+  }
+  .links :global(ul:last-child li:last-child) {
+    margin-bottom: 0;
   }
   /* The poster row is a Markdown body (home/poster.md); its own <p> runs
      inline, so the row reads as the plain list item it replaces. */
@@ -222,11 +286,19 @@ const { Content: Links } = await getPage('home/links');
     display: inline;
   }
   .pub-list strong {
+    font-weight: 500;
     color: var(--text);
   }
-  .by,
   .extra {
     font-size: var(--fs-small);
+  }
+  /* The authors on a line of their own: in a run with the title, a small
+     font mid-line made the line spacing uneven. */
+  .by {
+    display: block;
+    margin-top: 0.15rem;
+    font-size: var(--fs-small);
+    color: var(--text-faint);
   }
   .emoji {
     margin-right: 0.25em;

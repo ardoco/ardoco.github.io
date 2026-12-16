@@ -27,37 +27,29 @@ html {
   scroll-margin-top: 5rem;
 }
 
+/* A column, so on a short page (404, people) the footer sits at the bottom
+   of the window instead of halfway up it. */
 body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
   margin: 0;
   background: var(--bg);
   color: var(--text);
   font-family: var(--font-body);
   font-size: var(--fs-body);
-  line-height: 1.65;
+  line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
-}
-
-/* A faint hue wash behind the whole page: the reference site's "glow rather
- * than shadow" trick, at page scale. Fixed so it does not scroll away. */
-body::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background:
-    radial-gradient(60rem 40rem at 12% -12%, var(--sec-glow), transparent 70%),
-    radial-gradient(52rem 36rem at 96% 4%, var(--azure-glow), transparent 70%);
 }
 
 h1,
 h2,
 h3,
 h4 {
-  font-family: var(--font-head);
   font-weight: 600;
-  line-height: 1.15;
+  line-height: 1.2;
   margin: 0 0 0.5em;
   text-wrap: balance;
 }
@@ -68,7 +60,7 @@ h1 {
 }
 h2 {
   font-size: var(--fs-h2);
-  letter-spacing: -0.015em;
+  letter-spacing: -0.01em;
 }
 h3 {
   font-size: var(--fs-h3);
@@ -80,18 +72,22 @@ p {
 }
 
 a {
-  color: var(--sec);
-  text-decoration-color: var(--sec-line);
+  color: var(--accent);
+  text-decoration-color: var(--accent-line);
+  text-decoration-thickness: 1px;
   text-underline-offset: 0.2em;
-  transition: color var(--dur) var(--ease);
+  transition:
+    color var(--dur) var(--ease),
+    text-decoration-color var(--dur) var(--ease);
 }
 a:hover {
-  color: var(--sec-strong);
+  color: var(--accent-strong);
+  text-decoration-color: currentColor;
 }
 
 :focus-visible {
-  outline: 2px solid var(--sec);
-  outline-offset: 3px;
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
   border-radius: 2px;
 }
 
@@ -123,6 +119,7 @@ pre {
   border-radius: var(--radius-m);
   padding: 1rem 1.1rem;
   overflow-x: auto;
+  line-height: 1.55;
 }
 pre code {
   background: none;
@@ -154,11 +151,40 @@ th {
 
 /* ---------- primitives ---------- */
 
+/* The frame. Every page block is a .wrap, so its content starts at the same
+   gutter as the nav and the footer; .wrap-wide and .wrap-measure narrow it to
+   the map width and the reading column, still centred on the same axis. */
 .wrap {
   width: 100%;
-  max-width: var(--max);
+  max-width: calc(var(--max) + 2 * var(--gutter));
   margin-inline: auto;
   padding-inline: var(--gutter);
+}
+.wrap-wide {
+  max-width: calc(var(--wide) + 2 * var(--gutter));
+}
+.wrap-measure {
+  max-width: calc(var(--measure) + 2 * var(--gutter));
+}
+
+/* The header of a page: kicker, h1, lede. One top margin site-wide. */
+.page-head {
+  padding-top: var(--page-top);
+}
+.page-head h1 {
+  margin-bottom: var(--space-4);
+}
+.lede {
+  max-width: var(--measure);
+  color: var(--text-muted);
+  font-size: var(--fs-lead);
+}
+
+/* Tabular figures wherever numbers line up: years, counts, tables. */
+table,
+time,
+.count {
+  font-variant-numeric: tabular-nums;
 }
 
 .sr-only {
@@ -180,37 +206,24 @@ th {
   translate: -50% -110%;
   z-index: 100;
   background: var(--bg-2);
-  border: 1px solid var(--sec-line);
+  border: 1px solid var(--border-strong);
   border-radius: 0 0 var(--radius-s) var(--radius-s);
   padding: 0.6rem 1rem;
-  font-family: var(--font-mono);
-  font-size: var(--fs-mono);
+  font-size: var(--fs-small);
   transition: translate var(--dur) var(--ease);
 }
 .skip-link:focus {
   translate: -50% 0;
 }
 
-/* mono eyebrow label: "$ whoami", "## publications" */
+/* Eyebrow above a page or section heading; also carries breadcrumbs. */
 .kicker {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5ch;
-  font-family: var(--font-mono);
-  font-size: var(--fs-mono);
-  color: var(--sec);
-  letter-spacing: 0.02em;
-  margin: 0 0 0.75rem;
-}
-.kicker::before {
-  content: '//';
-  color: var(--text-faint);
-}
-.kicker[data-sigil='##']::before {
-  content: '##';
-}
-.kicker[data-sigil='none']::before {
-  content: none;
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin: 0 0 var(--space-3);
 }
 
 .mono {
@@ -218,18 +231,18 @@ th {
   font-size: var(--fs-mono);
 }
 
-/* chip / pill */
+/* chip: a small tag or a compact button */
 .chip {
   display: inline-flex;
   align-items: center;
-  gap: 0.4ch;
-  font-family: var(--font-mono);
-  font-size: var(--fs-mono);
-  line-height: 1;
-  padding: 0.4em 0.7em;
+  gap: 0.5ch;
+  font: inherit;
+  font-size: var(--fs-xs);
+  line-height: 1.3;
+  padding: 0.3rem 0.6rem;
   border: 1px solid var(--border-strong);
-  border-radius: 999px;
-  background: var(--bg-2);
+  border-radius: var(--radius-s);
+  background: transparent;
   color: var(--text-muted);
   text-decoration: none;
   transition:
@@ -238,9 +251,52 @@ th {
     background var(--dur) var(--ease);
 }
 a.chip:hover {
-  border-color: var(--sec-line);
-  color: var(--sec-strong);
-  background: var(--sec-dim);
+  border-color: var(--accent-line);
+  background: var(--bg-2);
+  color: var(--text);
+}
+
+main {
+  flex: 1 0 auto;
+}
+
+/* button: a page's main paths (the home hero, the 404). Outlined by default,
+   .btn-primary filled with the accent; one per group. */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--tap);
+  padding: 0 var(--space-5);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-m);
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: var(--fs-small);
+  font-weight: 500;
+  line-height: 1.2;
+  text-decoration: none;
+  transition:
+    border-color var(--dur) var(--ease),
+    color var(--dur) var(--ease),
+    background var(--dur) var(--ease);
+}
+.btn:hover {
+  border-color: var(--accent-line);
+  background: var(--bg-2);
+  color: var(--text);
+}
+.btn-primary {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--bg);
+  font-weight: 600;
+}
+.btn-primary:hover {
+  border-color: var(--accent-strong);
+  background: var(--accent-strong);
+  color: var(--bg);
 }
 
 /* card surface */
@@ -248,25 +304,17 @@ a.chip:hover {
   position: relative;
   background: var(--bg-1);
   border: 1px solid var(--border);
-  border-radius: var(--radius-l);
+  border-radius: var(--radius-m);
   padding: 1.25rem 1.35rem;
-}
-
-/* section rhythm */
-.section {
-  padding-block: clamp(3rem, 8vw, 6rem);
-}
-.section + .section {
-  padding-top: 0;
 }
 
 /* ---------- scroll reveal ---------- */
 .reveal {
   opacity: 0;
-  translate: 0 14px;
+  translate: 0 10px;
   transition:
-    opacity 600ms var(--ease),
-    translate 600ms var(--ease);
+    opacity 500ms var(--ease),
+    translate 500ms var(--ease);
 }
 .reveal.is-in {
   opacity: 1;

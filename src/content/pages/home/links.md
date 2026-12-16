@@ -1,5 +1,5 @@
 ---
-# On the home page, the rows under "Important links". The contact row after
+# On the home page, the rows under "Get involved". The contact row after
 # them is the template's, since the address must not appear in the HTML; its
 # label is `labels.contact` in home.md.
 ---

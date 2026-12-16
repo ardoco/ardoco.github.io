@@ -97,7 +97,7 @@ const Cites = scholarUrl ? 'a' : 'span';
             {...(scholarUrl ? { href: scholarUrl, rel: 'noopener' } : {})}
           >
             <ScholarMark />
-            <span class="count mono" aria-hidden="true">
+            <span class="count" aria-hidden="true">
               {citationCount}
             </span>
             <span class="sr-only">{plural('citations', citationCount)} on Google Scholar</span>
@@ -157,7 +157,7 @@ const Cites = scholarUrl ? 'a' : 'span';
     border-top: 1px solid var(--border);
   }
   .entry:target {
-    background: var(--sec-dim);
+    background: var(--accent-dim);
     border-radius: var(--radius-m);
     padding-inline: 0.9rem;
   }
@@ -176,13 +176,13 @@ const Cites = scholarUrl ? 'a' : 'span';
     color: inherit;
     text-decoration: underline;
     text-decoration-thickness: 1.5px;
-    text-decoration-color: color-mix(in srgb, var(--sec) 70%, transparent);
+    text-decoration-color: color-mix(in srgb, var(--accent) 70%, transparent);
     text-decoration-skip-ink: auto;
     text-underline-offset: 0.18em;
   }
   .title-link:hover {
-    color: var(--sec-strong);
-    text-decoration-color: var(--sec-strong);
+    color: var(--accent-strong);
+    text-decoration-color: var(--accent-strong);
     text-decoration-thickness: 2.5px;
   }
 

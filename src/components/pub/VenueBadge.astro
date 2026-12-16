@@ -36,19 +36,20 @@ const venue: DataEntryMap['venues'][string] | undefined = abbr ? await getEntry(
     justify-content: center;
     min-width: 4.25rem;
     padding: 0.3em 0.6em;
-    font-family: var(--font-mono);
-    font-size: var(--fs-mono);
+    font-size: var(--fs-xs);
     font-weight: 600;
+    letter-spacing: 0.02em;
+    font-variant-numeric: tabular-nums;
     line-height: 1.2;
     text-align: center;
     text-decoration: none;
     border: 1px solid color-mix(in srgb, var(--brand) 55%, transparent);
     border-radius: var(--radius-s);
-    background: color-mix(in srgb, var(--brand) 16%, transparent);
+    background: color-mix(in srgb, var(--brand) 10%, transparent);
     color: color-mix(in srgb, var(--brand) 45%, white);
     transition: background var(--dur) var(--ease);
   }
   .venue:hover {
-    background: color-mix(in srgb, var(--brand) 30%, transparent);
+    background: color-mix(in srgb, var(--brand) 20%, transparent);
   }
 </style>

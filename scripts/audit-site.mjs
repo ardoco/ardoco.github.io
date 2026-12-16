@@ -94,11 +94,8 @@ const real = pages.filter((p) => !isStub(p));
     ['--text', 4.5],
     ['--text-muted', 4.5],
     ['--text-faint', 4.5],
-    ['--teal', 3],
-    ['--azure', 3],
-    ['--violet', 3],
-    ['--green', 3],
-    ['--amber', 3],
+    ['--accent', 4.5],
+    ['--accent-strong', 4.5],
   ];
   let worst = Infinity;
   for (const [token, min] of checks) {
