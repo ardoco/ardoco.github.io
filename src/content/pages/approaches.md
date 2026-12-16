@@ -3,7 +3,7 @@
 # datasets. Each approach's own words are its file in src/content/approaches/,
 # each dataset's its entry in src/data/datasets.yml. The section headings stay
 # in src/pages/approaches/index.astro.
-title: 'approaches'
+title: 'Approaches'
 description: 'The approaches developed in ARDoCo: traceability link recovery and inconsistency detection between requirements, architecture documentation, models and code, the tools built on them, and the datasets they are evaluated on.'
 lede: 'Each approach connects a different pair of artifacts — requirements, architecture documentation, architecture models, source code — and many of them compose. The map shows which approach links what; below, they are grouped by what they are for.'
 # Under each section's heading, keyed by section.

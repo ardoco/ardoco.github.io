@@ -1,7 +1,7 @@
 ---
 # /publications/. The body follows the count in the lede. The words on each
 # entry are site/publication.md.
-title: 'publications'
+title: 'Publications'
 description: 'Peer-reviewed publications from the ARDoCo research project on traceability link recovery and documentation consistency.'
 count: '{count} peer-reviewed papers.'
 labels:

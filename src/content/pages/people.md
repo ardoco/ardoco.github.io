@@ -1,7 +1,7 @@
 ---
 # /people/. The people themselves are src/data/people.yml; the body is the
 # lede.
-title: 'people'
+title: 'People'
 description: 'The researchers behind ARDoCo at the MCSE group, KASTEL, Karlsruhe Institute of Technology.'
 # The ORCID mark after a person's name, and the chip linking their KIT page.
 labels:
