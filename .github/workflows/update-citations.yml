@@ -8,7 +8,7 @@ name: Update Scholar citations
 
 on:
   schedule:
-    - cron: '0 3 * * 1' # weekly: five profiles per run, so gentler than daily
+    - cron: '17 3 * * *' # daily: Scholar answers runner IPs only on some days (mostly HTTP 403)
   workflow_dispatch:
 
 # actions: write lets the job start deploy.yml itself.
