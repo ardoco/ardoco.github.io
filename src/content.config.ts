@@ -37,17 +37,21 @@ const authors = defineCollection({
  */
 const citations = defineCollection({
   loader: file('src/data/citations.yml'),
-  schema: z.union([
-    z.object({ last_updated: z.string().regex(/^\d{4}-\d{2}-\d{2}$/) }).strict(),
-    z.record(
-      z.string().regex(/^[\w-]+:[\w-]+$/),
-      z.object({
-        citations: z.number().int().min(0),
-        title: z.string().optional(),
-        year: z.string().optional(),
-      }),
-    ),
-  ]),
+  // A bare `papers:` parses as null: no citations, not a failed build.
+  schema: z.preprocess(
+    (value) => value ?? {},
+    z.union([
+      z.object({ last_updated: z.string().regex(/^\d{4}-\d{2}-\d{2}$/) }).strict(),
+      z.record(
+        z.string().regex(/^[\w-]+:[\w-]+$/),
+        z.object({
+          citations: z.number().int().min(0),
+          title: z.string().optional(),
+          year: z.string().optional(),
+        }),
+      ),
+    ]),
+  ),
 });
 
 /**
