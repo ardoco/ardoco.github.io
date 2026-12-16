@@ -188,12 +188,13 @@ const { Content: Links } = await getPage('home/links');
   @media (max-width: 32rem) {
     .actions {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       width: 100%;
     }
     .actions .btn {
+      min-width: 0;
       padding-inline: var(--space-2);
-      white-space: nowrap;
+      text-align: center;
     }
   }
 
@@ -241,6 +242,7 @@ const { Content: Links } = await getPage('home/links');
   /* :global because the paragraphs are Markdown bodies (home.md and
      home/affiliation.md), which the scoping attribute never reaches. */
   .intro :global(p) {
+    max-width: var(--measure);
     color: var(--text-muted);
   }
   .affiliation {
