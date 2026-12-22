@@ -37,6 +37,10 @@
   --accent-line: rgb(125 191 207 / 40%);
   --accent-dim: rgb(125 191 207 / 9%);
   --warn: #d9a35b;
+  /* Callouts in prose; notes use --accent, warnings --warn. */
+  --tip: #86bf9d;
+  --important: #b0a2dd;
+  --caution: #dc8f99;
 
   /* ---- geometry ---- */
   --radius-s: 4px;

@@ -1,5 +1,8 @@
 // @ts-check
+import { satteri } from '@astrojs/markdown-satteri';
 import { defineConfig } from 'astro/config';
+
+import { callouts } from './src/lib/callouts.ts';
 
 export default defineConfig({
   site: 'https://ardoco.de',
@@ -24,6 +27,8 @@ export default defineConfig({
   build: { format: 'preserve' },
 
   markdown: {
+    // Astro's own processor, named only to add the `> [!NOTE]` callouts.
+    processor: satteri({ mdastPlugins: [callouts] }),
     shikiConfig: { theme: 'github-dark-default', wrap: true },
   },
 
