@@ -203,4 +203,8 @@ const page = await getPage('publications');
     height: 1px;
     background: var(--border);
   }
+  /* The year already draws the line above its first entry. */
+  .year-head + .row :global(.entry) {
+    border-top: 0;
+  }
 </style>
