@@ -150,12 +150,13 @@ const PUB_COUNT = (readFileSync(join(SRC, 'data/papers.bib'), 'utf8').match(/^@/
 
   // Filter contract: every selector the script queries must exist in the markup,
   // and the control must ship hidden so there is no dead input without JS.
-  for (const sel of ['#pubsearch', 'no-results', 'class="year"', 'class="row"']) {
-    check(
-      html.includes(sel.replace(/^#/, 'id="').replace(/^id="pubsearch$/, 'id="pubsearch"')) ||
-        html.includes(sel),
-      `publications: markup contains ${sel}`,
-    );
+  // Classes match as whole tokens, so an element may carry others alongside.
+  const classes = new Set(
+    [...html.matchAll(/\sclass="([^"]*)"/g)].flatMap((m) => m[1].split(/\s+/)),
+  );
+  check(html.includes('id="pubsearch"'), 'publications: markup contains #pubsearch');
+  for (const name of ['no-results', 'year', 'row']) {
+    check(classes.has(name), `publications: markup contains .${name}`);
   }
   check(/id="pubsearch"[^>]*\shidden/.test(html), 'publications: filter input ships hidden');
 
