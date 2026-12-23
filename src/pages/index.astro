@@ -78,7 +78,7 @@ const { Content: Links } = await getPage('home/links');
     <p class="sub">{home.text('intros', 'publications')}</p>
     <ul class="pub-list">
       {highlights.map(({ c, authors }) => (
-        <li>
+        <li class="reveal">
           <a href={conferencePath(c.id)}>
             {c.data.pubEmoji && <span class="emoji">{c.data.pubEmoji}</span>}
             {c.data.pubPrefixText}
