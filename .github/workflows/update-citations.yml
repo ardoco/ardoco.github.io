@@ -1,7 +1,9 @@
 # Refresh src/data/citations.yml from Google Scholar and redeploy when it changed.
 #
-# No secret: it pushes with GITHUB_TOKEN, and because that push triggers no
-# other workflow it starts deploy.yml itself. Scholar rate-limits hard and has
+# No secret: it pushes with GITHUB_TOKEN. main requires the "build" check, so
+# the commit is first pushed to a temporary branch and built there by
+# deploy.yml, then pushed to main. Such a push triggers no other workflow, so
+# the job starts deploy.yml on main itself. Scholar rate-limits hard and has
 # no API, so a run that times out is treated as success and the counts simply
 # stay as they are.
 name: Update Scholar citations
@@ -24,7 +26,7 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7
 
@@ -50,6 +52,8 @@ jobs:
 
       - name: Commit if changed
         id: commit
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           if git diff --quiet -- src/data/citations.yml; then
             echo "No change."
@@ -60,7 +64,27 @@ jobs:
           git add src/data/citations.yml
           git commit -m "Update Google Scholar citations"
           git pull --rebase
-          git push
+
+          # Build the commit on a temporary branch (no deploy there) to earn
+          # the "build" check that main requires.
+          branch="citations-update-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          git push origin "HEAD:refs/heads/$branch"
+          trap 'git push origin --delete "$branch"' EXIT
+          gh workflow run deploy.yml --ref "$branch"
+
+          run=""
+          for _ in $(seq 30); do
+            sleep 5
+            run=$(gh run list --workflow deploy.yml --branch "$branch" --event workflow_dispatch --json databaseId --jq '.[0].databaseId // empty')
+            if [ -n "$run" ]; then break; fi
+          done
+          if [ -z "$run" ]; then
+            echo "::error::The build of $branch did not start."
+            exit 1
+          fi
+          gh run watch "$run" --exit-status
+
+          git push origin "HEAD:$GITHUB_REF_NAME"
           echo "pushed=true" >> "$GITHUB_OUTPUT"
 
       # A push made with GITHUB_TOKEN triggers no other workflow, but a dispatch does.
